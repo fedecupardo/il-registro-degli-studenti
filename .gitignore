@@ -1,0 +1,9 @@
+# Dipendenze e build
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/.idea/
+**/.vscode/
+*.log
+.DS_Store

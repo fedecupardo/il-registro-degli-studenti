@@ -1,0 +1,13 @@
+html {
+  min-width: 320px;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+h1,
+h2 {
+  color: #173f65;
+}
