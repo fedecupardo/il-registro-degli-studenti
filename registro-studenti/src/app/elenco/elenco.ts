@@ -11,7 +11,9 @@ import { StudentiService } from '../services/studenti-service';
 })
 export class Elenco {
   private readonly studentiService = inject(StudentiService);
+
   readonly filtroClasse = signal('');
+  readonly ordine = signal<'nome' | 'media'>('nome');
 
   readonly filtrati = computed(() => {
     const filtro = this.filtroClasse().trim().toUpperCase();
@@ -22,6 +24,26 @@ export class Elenco {
     }
 
     return tutti.filter(s => s.classe.toUpperCase() === filtro);
+  });
+
+  readonly mediaClasse = computed(() => {
+    const lista = this.filtrati();
+    if (lista.length === 0) {
+      return undefined;
+    }
+
+    const somma = lista.reduce((totale, s) => totale + s.mediaVoti, 0);
+    return somma / lista.length;
+  });
+
+  readonly visibili = computed(() => {
+    const lista = [...this.filtrati()];
+
+    if (this.ordine() === 'nome') {
+      return lista.sort((a, b) => a.nome.localeCompare(b.nome));
+    }
+
+    return lista.sort((a, b) => b.mediaVoti - a.mediaVoti);
   });
 
   rimuovi(id: number): void {
